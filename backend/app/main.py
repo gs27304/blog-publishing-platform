@@ -59,6 +59,8 @@ app = FastAPI(
 #
 # CORSMiddleware allows communication between them.
 
+
+# means whatever request frontend sends allow the origin, credentials, methods, and headers to be accepted by the backend. This is important for enabling the frontend to interact with the backend API without running into cross-origin issues. 
 app.add_middleware(
     CORSMiddleware,
 
@@ -97,7 +99,7 @@ app.add_middleware(
 # POST /auth/register
 # POST /auth/login
 #
-# These endpoints become part of the main application.
+# These endpoints become part of the main application. Means now my application can handle requests to /auth/register and /auth/login.
 app.include_router(auth.router)
 
 
@@ -119,6 +121,7 @@ app.include_router(auth.router)
 # Publish and unpublish endpoints,
 # comment endpoints,
 # and author's published posts endpoint.
+# These endpoints become part of the main application. Means now my application can handle requests to /posts, /posts/{slug}, /posts/{post_id}, etc.
 app.include_router(posts.router)
 
 
